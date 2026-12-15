@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-igata-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiIgata",
+  "ontologySha256": "b82fd0d2966dcbbddb1bfebd4952c8859f2b007227fe0c170958b35c290f1088",
+  "ontologyMetadataSha256": "62eb5ca7016739a70b956becf068446975c8320b21b95a70b4d5adfe44e127c4",
+  "sdkTreeSha256": "6498e13ad7b5b3d4c0b6f21082dbc2c88ece191f60170ea7f7034cf32fc967e5",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3fb377a00eeccbb69c1a48adbd66f52a59028e56a088f42817bbdf43b4ec206b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5f30905b57c49da64ec679ecb0d295d6027b25476eb58916f7d68501ccfb02ea"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "673d1f1c53bf130dc7eaafd756c960dc81321693ff3adad8142eeec3549cd48c"
+    },
+    {
+      "path": "sdk/ontology/actions/disposeCartridge.ts",
+      "sha256": "0628bad1845158ae890af81f3f8b4489fff757a693c52d139f381ac38e3e4b20"
+    },
+    {
+      "path": "sdk/ontology/actions/issueDieAttestation.ts",
+      "sha256": "63ecbd7bcbecb2180141275f8550bfbe19861d6649a696a234c50e0c34fde92d"
+    },
+    {
+      "path": "sdk/ontology/actions/issuePartAttestation.ts",
+      "sha256": "d945641f55c6bd3746a0fe370e3219207bfe6b223c80ee84b9bdca57a8827fd7"
+    },
+    {
+      "path": "sdk/ontology/actions/qualifyMeltStock.ts",
+      "sha256": "609750afbf7de7bbe685b8999a0cb9f9f308b81e99d18a13abe3ea84a73179df"
+    },
+    {
+      "path": "sdk/ontology/actions/releaseCastPart.ts",
+      "sha256": "5a50124c97cedea8078822558833b8e6a22f3b63f5c91bf18da426eb6993d44c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a8276ad268ef4fc15fee95d500ee56a674caae148905696021bb3e17ce715eea"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8e2c714742765985dad67e7b012b6512619691f4f5f735ee0d08ab826083abb7"
+    },
+    {
+      "path": "sdk/ontology/objects/CartridgeRecord.ts",
+      "sha256": "56efee4b42554c96aacf195564c9efefe3ca8953965455a22ca99fc9e3f4f5c5"
+    },
+    {
+      "path": "sdk/ontology/objects/CastPart.ts",
+      "sha256": "6b6a276be0ad7e3d869b87ebdf3af03d8fbd3600407ccef9817421f85b35833e"
+    },
+    {
+      "path": "sdk/ontology/objects/CastingDie.ts",
+      "sha256": "7edd699681b949d45e80176537cd371dd6a7cd969aa07b39f56faf6bb7010b4b"
+    },
+    {
+      "path": "sdk/ontology/objects/DieAttestation.ts",
+      "sha256": "684c7113f671a589b0135d9e1b3297dad839918d7d7d96f6db01fcd2f9d0f0d4"
+    },
+    {
+      "path": "sdk/ontology/objects/MeltStock.ts",
+      "sha256": "001e87b9735140f3e2a3e189bc556ba00646aa3bcdb4c47fe60e3c9ea2565d18"
+    },
+    {
+      "path": "sdk/ontology/objects/PartAttestation.ts",
+      "sha256": "da3a727c714e282ade3d6cf8db82d521a096ee5bee9a31a3d8d9284a2ad185d3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
