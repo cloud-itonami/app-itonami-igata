@@ -17,17 +17,18 @@ import type {
 
 export namespace PartAttestation {
   export type PropertyKeys =
-    | 'alloyAttestationRef'
-    | 'attestationDate'
+    | 'attestationDigest'
+    | 'canonicalTargetId'
     | 'conformanceGrade'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectorId'
-    | 'isReleased'
-    | 'partAttestationId'
-    | 'partId'
+    | 'isEgressPermitted'
+    | 'issuedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,15 +40,15 @@ export namespace PartAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'AlloyAttestationRef'
+     *   display name: 'AttestationDigest'
      */
-    readonly alloyAttestationRef: $PropType['string'] | undefined;
+    readonly attestationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AttestationDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,6 +70,12 @@ export namespace PartAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,27 +88,27 @@ export namespace PartAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'InspectorId'
+     *   display name: 'IsEgressPermitted'
      */
-    readonly inspectorId: $PropType['string'] | undefined;
+    readonly isEgressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsReleased'
+     *   display name: 'IssuedAt'
      */
-    readonly isReleased: $PropType['boolean'] | undefined;
+    readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PartAttestationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly partAttestationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PartId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly partId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,17 +142,17 @@ export interface PartAttestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PartAttestation';
-  primaryKeyApiName: 'partAttestationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PartAttestation.ObjectSet;
     props: PartAttestation.Props;
     linksType: PartAttestation.Links;
     strictProps: PartAttestation.StrictProps;
-    requiredProps: 'partAttestationId';
+    requiredProps: 'entityId';
     apiName: 'PartAttestation';
-    description: 'A formal attestation record certifying the quality and conformity of a cast part.';
-    displayName: 'Part Attestation (部品証書)';
+    description: 'An attestation record certifying the quality and conformance of a cast part against specification.';
+    displayName: 'Part Attestation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface PartAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attestedPart: $ObjectMetadata.Link<CastPart, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'partAttestationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AlloyAttestationRef'
+       *   display name: 'AttestationDigest'
        */
-      alloyAttestationRef: $PropertyDef<'string', 'nullable', 'single'>;
+      attestationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AttestationDate'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,6 +205,12 @@ export interface PartAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,27 +223,27 @@ export interface PartAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectorId'
+       *   display name: 'IsEgressPermitted'
        */
-      inspectorId: $PropertyDef<'string', 'nullable', 'single'>;
+      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsReleased'
+       *   display name: 'IssuedAt'
        */
-      isReleased: $PropertyDef<'boolean', 'nullable', 'single'>;
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PartAttestationId'
+       *   display name: 'OntologyVerificationState'
        */
-      partAttestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PartId'
+       *   display name: 'RepositoryAnchorId'
        */
-      partId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +259,7 @@ export interface PartAttestation extends $ObjectTypeDefinition {
     };
     rid: 'ri.PartAttestation';
     status: 'ACTIVE';
-    titleProperty: 'partAttestationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +269,7 @@ export const PartAttestation = {
   type: 'object',
   apiName: 'PartAttestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'partAttestationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PartAttestation',

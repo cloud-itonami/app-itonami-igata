@@ -17,36 +17,39 @@ import type {
 
 export namespace CartridgeRecord {
   export type PropertyKeys =
-    | 'cartridgeId'
-    | 'cartridgeType'
+    | 'canonicalTargetId'
+    | 'cartridgeSerial'
     | 'createdAt'
+    | 'disposalTimestamp'
     | 'egressPermitted'
-    | 'eolDate'
+    | 'entityId'
     | 'executionMode'
-    | 'fillDate'
+    | 'fillMassKg'
     | 'governanceStatus'
+    | 'handlingState'
     | 'isDisposed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'usageCount'
     | 'validationDigest';
 
   export interface Links {
-    readonly usedInMeltBatches: MeltStock.ObjectSet;
+    readonly feedingCartridges: MeltStock.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CartridgeId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cartridgeId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CartridgeType'
+     *   display name: 'CartridgeSerial'
      */
-    readonly cartridgeType: $PropType['string'] | undefined;
+    readonly cartridgeSerial: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +59,21 @@ export namespace CartridgeRecord {
     /**
      *   property status: active
      *
+     *   display name: 'DisposalTimestamp'
+     */
+    readonly disposalTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EolDate'
+     *   display name: 'EntityId'
      */
-    readonly eolDate: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,9 +83,9 @@ export namespace CartridgeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FillDate'
+     *   display name: 'FillMassKg'
      */
-    readonly fillDate: $PropType['timestamp'] | undefined;
+    readonly fillMassKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -86,21 +95,33 @@ export namespace CartridgeRecord {
     /**
      *   property status: active
      *
+     *   display name: 'HandlingState'
+     */
+    readonly handlingState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsDisposed'
      */
     readonly isDisposed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UpdatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly updatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UsageCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly usageCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +149,17 @@ export interface CartridgeRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CartridgeRecord';
-  primaryKeyApiName: 'cartridgeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CartridgeRecord.ObjectSet;
     props: CartridgeRecord.Props;
     linksType: CartridgeRecord.Links;
     strictProps: CartridgeRecord.StrictProps;
-    requiredProps: 'cartridgeId';
+    requiredProps: 'entityId';
     apiName: 'CartridgeRecord';
-    description: 'A record tracking the lifecycle of a magnesium or alloy cartridge used in the HPDC process.';
-    displayName: 'Cartridge Record (カートリッジ記録)';
+    description: 'A magnesium alloy cartridge used in HPDC feedstock handling, tracked through its lifecycle from handling to end-of-life.';
+    displayName: 'Cartridge Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +167,30 @@ export interface CartridgeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      usedInMeltBatches: $ObjectMetadata.Link<MeltStock, true>;
+      feedingCartridges: $ObjectMetadata.Link<MeltStock, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cartridgeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CartridgeId'
+       *   display name: 'CanonicalTargetId'
        */
-      cartridgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CartridgeType'
+       *   display name: 'CartridgeSerial'
        */
-      cartridgeType: $PropertyDef<'string', 'nullable', 'single'>;
+      cartridgeSerial: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +200,21 @@ export interface CartridgeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DisposalTimestamp'
+       */
+      disposalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EolDate'
+       *   display name: 'EntityId'
        */
-      eolDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +224,9 @@ export interface CartridgeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FillDate'
+       *   display name: 'FillMassKg'
        */
-      fillDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      fillMassKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +236,27 @@ export interface CartridgeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HandlingState'
+       */
+      handlingState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsDisposed'
        */
       isDisposed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,19 +266,13 @@ export interface CartridgeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UsageCount'
-       */
-      usageCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CartridgeRecord';
     status: 'ACTIVE';
-    titleProperty: 'cartridgeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const CartridgeRecord = {
   type: 'object',
   apiName: 'CartridgeRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cartridgeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CartridgeRecord',

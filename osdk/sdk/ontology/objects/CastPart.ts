@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CastingDie } from './CastingDie.js';
-import type { MeltStock } from './MeltStock.js';
 import type { PartAttestation } from './PartAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,35 +18,35 @@ import type {
 
 export namespace CastPart {
   export type PropertyKeys =
-    | 'castDate'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dieId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAttested'
-    | 'meltBatchId'
+    | 'heatTreatmentProfile'
+    | 'massKg'
     | 'ndtResult'
-    | 'partDesignation'
-    | 'partId'
-    | 'partMassKg'
-    | 'trimDate'
+    | 'ontologyVerificationState'
+    | 'partNumber'
+    | 'producedAt'
+    | 'repositoryAnchorId'
+    | 'trimQcResult'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly attestations: PartAttestation.ObjectSet;
     readonly producingDie: $SingleLinkAccessor<CastingDie>;
-    readonly sourceMeltStock: $SingleLinkAccessor<MeltStock>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CastDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly castDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +56,15 @@ export namespace CastPart {
     /**
      *   property status: active
      *
-     *   display name: 'DieId'
-     */
-    readonly dieId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,15 +80,15 @@ export namespace CastPart {
     /**
      *   property status: active
      *
-     *   display name: 'IsAttested'
+     *   display name: 'HeatTreatmentProfile'
      */
-    readonly isAttested: $PropType['boolean'] | undefined;
+    readonly heatTreatmentProfile: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeltBatchId'
+     *   display name: 'MassKg'
      */
-    readonly meltBatchId: $PropType['string'] | undefined;
+    readonly massKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -99,27 +98,33 @@ export namespace CastPart {
     /**
      *   property status: active
      *
-     *   display name: 'PartDesignation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly partDesignation: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PartId'
+     *   display name: 'PartNumber'
      */
-    readonly partId: $PropType['string'];
+    readonly partNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PartMassKg'
+     *   display name: 'ProducedAt'
      */
-    readonly partMassKg: $PropType['double'] | undefined;
+    readonly producedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrimDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trimDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrimQcResult'
+     */
+    readonly trimQcResult: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,17 +158,17 @@ export interface CastPart extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CastPart';
-  primaryKeyApiName: 'partId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CastPart.ObjectSet;
     props: CastPart.Props;
     linksType: CastPart.Links;
     strictProps: CastPart.StrictProps;
-    requiredProps: 'partId';
+    requiredProps: 'entityId';
     apiName: 'CastPart';
-    description: 'A single cast aluminum structural component produced via HPDC.';
-    displayName: 'Cast Part (鋳造品)';
+    description: 'A single cast component produced from a die shot, representing a structural element such as a wadachi body section or tatekata frame.';
+    displayName: 'Cast Part';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,26 +176,25 @@ export interface CastPart extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attestations: $ObjectMetadata.Link<PartAttestation, true>;
       producingDie: $ObjectMetadata.Link<CastingDie, false>;
-      sourceMeltStock: $ObjectMetadata.Link<MeltStock, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'partId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CastDate'
+       *   display name: 'CanonicalTargetId'
        */
-      castDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +204,15 @@ export interface CastPart extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DieId'
-       */
-      dieId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,15 +228,15 @@ export interface CastPart extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAttested'
+       *   display name: 'HeatTreatmentProfile'
        */
-      isAttested: $PropertyDef<'boolean', 'nullable', 'single'>;
+      heatTreatmentProfile: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeltBatchId'
+       *   display name: 'MassKg'
        */
-      meltBatchId: $PropertyDef<'string', 'nullable', 'single'>;
+      massKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,27 +246,33 @@ export interface CastPart extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PartDesignation'
+       *   display name: 'OntologyVerificationState'
        */
-      partDesignation: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PartId'
+       *   display name: 'PartNumber'
        */
-      partId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      partNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PartMassKg'
+       *   display name: 'ProducedAt'
        */
-      partMassKg: $PropertyDef<'double', 'nullable', 'single'>;
+      producedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrimDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      trimDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrimQcResult'
+       */
+      trimQcResult: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -278,7 +288,7 @@ export interface CastPart extends $ObjectTypeDefinition {
     };
     rid: 'ri.CastPart';
     status: 'ACTIVE';
-    titleProperty: 'partId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -288,7 +298,7 @@ export const CastPart = {
   type: 'object',
   apiName: 'CastPart',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'partId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CastPart',

@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CastPart } from './CastPart.js';
+import type { CastingDie } from './CastingDie.js';
 import type { CartridgeRecord } from './CartridgeRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,45 +20,41 @@ import type {
 
 export namespace MeltStock {
   export type PropertyKeys =
-    | 'alloyComposition'
-    | 'batchMassKg'
-    | 'cartridgeId'
+    | 'alloyGrade'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hydrogenContentPpm'
-    | 'isQualified'
-    | 'meltBatchId'
-    | 'meltTemperatureC'
-    | 'pourDate'
+    | 'massKg'
+    | 'ontologyVerificationState'
+    | 'pourTemperatureC'
+    | 'qualificationStatus'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fedParts: CastPart.ObjectSet;
-    readonly sourceCartridge: $SingleLinkAccessor<CartridgeRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly fedByCartridges: $SingleLinkAccessor<CartridgeRecord>;
+    readonly feedingMeltStocks: CastingDie.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AlloyComposition'
+     *   display name: 'AlloyGrade'
      */
-    readonly alloyComposition: $PropType['string'] | undefined;
+    readonly alloyGrade: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchMassKg'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchMassKg: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CartridgeId'
-     */
-    readonly cartridgeId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,6 +70,12 @@ export namespace MeltStock {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -84,33 +88,33 @@ export namespace MeltStock {
     /**
      *   property status: active
      *
-     *   display name: 'HydrogenContentPpm'
+     *   display name: 'MassKg'
      */
-    readonly hydrogenContentPpm: $PropType['double'] | undefined;
+    readonly massKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsQualified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isQualified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeltBatchId'
+     *   display name: 'PourTemperatureC'
      */
-    readonly meltBatchId: $PropType['string'];
+    readonly pourTemperatureC: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeltTemperatureC'
+     *   display name: 'QualificationStatus'
      */
-    readonly meltTemperatureC: $PropType['double'] | undefined;
+    readonly qualificationStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PourDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pourDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,17 +148,17 @@ export interface MeltStock extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MeltStock';
-  primaryKeyApiName: 'meltBatchId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MeltStock.ObjectSet;
     props: MeltStock.Props;
     linksType: MeltStock.Links;
     strictProps: MeltStock.StrictProps;
-    requiredProps: 'meltBatchId';
+    requiredProps: 'entityId';
     apiName: 'MeltStock';
-    description: 'A batch of molten aluminum-silicon alloy prepared for HPDC casting.';
-    displayName: 'Melt Stock (溶湯)';
+    description: 'A batch of molten alloy (Al-Si or Mg) prepared for casting, tracked from raw input through qualification.';
+    displayName: 'Melt Stock';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +166,33 @@ export interface MeltStock extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fedParts: $ObjectMetadata.Link<CastPart, true>;
-      sourceCartridge: $ObjectMetadata.Link<CartridgeRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      fedByCartridges: $ObjectMetadata.Link<CartridgeRecord, false>;
+      feedingMeltStocks: $ObjectMetadata.Link<CastingDie, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'meltBatchId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AlloyComposition'
+       *   display name: 'AlloyGrade'
        */
-      alloyComposition: $PropertyDef<'string', 'nullable', 'single'>;
+      alloyGrade: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchMassKg'
+       *   display name: 'CanonicalTargetId'
        */
-      batchMassKg: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CartridgeId'
-       */
-      cartridgeId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,6 +208,12 @@ export interface MeltStock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -220,33 +226,33 @@ export interface MeltStock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HydrogenContentPpm'
+       *   display name: 'MassKg'
        */
-      hydrogenContentPpm: $PropertyDef<'double', 'nullable', 'single'>;
+      massKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsQualified'
+       *   display name: 'OntologyVerificationState'
        */
-      isQualified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeltBatchId'
+       *   display name: 'PourTemperatureC'
        */
-      meltBatchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      pourTemperatureC: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeltTemperatureC'
+       *   display name: 'QualificationStatus'
        */
-      meltTemperatureC: $PropertyDef<'double', 'nullable', 'single'>;
+      qualificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PourDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      pourDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +268,7 @@ export interface MeltStock extends $ObjectTypeDefinition {
     };
     rid: 'ri.MeltStock';
     status: 'ACTIVE';
-    titleProperty: 'meltBatchId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +278,7 @@ export const MeltStock = {
   type: 'object',
   apiName: 'MeltStock',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'meltBatchId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MeltStock',

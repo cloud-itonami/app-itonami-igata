@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issuePartAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    alloyAttestationRef: {
-      displayName: 'AlloyAttestationRef';
+    attestationDigest: {
+      displayName: 'AttestationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
-    };
-    attestationDate: {
-      displayName: 'AttestationDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     conformanceGrade: {
       displayName: 'ConformanceGrade';
@@ -41,6 +41,12 @@ export namespace issuePartAttestation {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,26 +59,26 @@ export namespace issuePartAttestation {
       nullable: false;
       type: 'string';
     };
-    inspectorId: {
-      displayName: 'InspectorId';
+    isEgressPermitted: {
+      displayName: 'IsEgressPermitted';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    isReleased: {
-      displayName: 'IsReleased';
-      multiplicity: false;
-      nullable: true;
       type: 'boolean';
     };
-    partAttestationId: {
-      displayName: 'PartAttestationId';
+    issuedAt: {
+      displayName: 'IssuedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    partId: {
-      displayName: 'PartId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,12 +98,12 @@ export namespace issuePartAttestation {
   };
 
   /**
-   * Issue a formal attestation certifying the quality and conformity of a cast part.
+   * Issues a conformance attestation for a released cast part with egress permission flag.
    */
   export interface Params {
-    readonly alloyAttestationRef?: ActionParam.PrimitiveType<'string'> | null;
+    readonly attestationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly attestationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly conformanceGrade: ActionParam.PrimitiveType<'string'>;
 
@@ -105,17 +111,19 @@ export namespace issuePartAttestation {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inspectorId: ActionParam.PrimitiveType<'string'>;
+    readonly isEgressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly isReleased?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly partAttestationId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly partId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace issuePartAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issue a formal attestation certifying the quality and conformity of a cast part.
+     * Issues a conformance attestation for a released cast part with egress permission flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issuePartAttestation.Params,
@@ -140,30 +148,31 @@ export namespace issuePartAttestation {
 }
 
 /**
- * Issue a formal attestation certifying the quality and conformity of a cast part.
+ * Issues a conformance attestation for a released cast part with egress permission flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [alloyAttestationRef]
- * @param {ActionParam.PrimitiveType<"timestamp">} attestationDate
+ * @param {ActionParam.PrimitiveType<"string">} attestationDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} conformanceGrade
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} inspectorId
- * @param {ActionParam.PrimitiveType<"boolean">} [isReleased]
- * @param {ActionParam.PrimitiveType<"string">} partAttestationId
- * @param {ActionParam.PrimitiveType<"string">} [partId]
+ * @param {ActionParam.PrimitiveType<"boolean">} isEgressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issuePartAttestation extends ActionDefinition<issuePartAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issuePartAttestation';
-    description: 'Issue a formal attestation certifying the quality and conformity of a cast part.';
+    description: 'Issues a conformance attestation for a released cast part with egress permission flag.';
     displayName: 'Issue Part Attestation';
     modifiedEntities: {
       PartAttestation: {

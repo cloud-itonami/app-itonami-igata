@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,178 +34,145 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-igata under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objCastingDie = defineObject({
-  apiName: "CastingDie",
-  displayName: "Casting Die (鋳型)",
-  pluralDisplayName: "Casting Die (鋳型)s",
-  description: "A high-pressure die-casting die/mold used for forming aluminum structural components under clamp force.",
-  primaryKeyPropertyApiName: "dieId",
-  titlePropertyApiName: "dieId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    dieId: str(),
-    dieDesignation: str(),
-    clampForceTon: dbl(),
-    alloyGrade: str(),
-    maxPartMassKg: dbl(),
-    dieLengthMm: dbl(),
-    dieWidthMm: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
 export const objMeltStock = defineObject({
   apiName: "MeltStock",
-  displayName: "Melt Stock (溶湯)",
-  pluralDisplayName: "Melt Stock (溶湯)s",
-  description: "A batch of molten aluminum-silicon alloy prepared for HPDC casting.",
-  primaryKeyPropertyApiName: "meltBatchId",
-  titlePropertyApiName: "meltBatchId",
+  displayName: "Melt Stock",
+  pluralDisplayName: "Melt Stocks",
+  description: "A batch of molten alloy (Al-Si or Mg) prepared for casting, tracked from raw input through qualification.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    meltBatchId: str(),
-    alloyComposition: str(),
-    meltTemperatureC: dbl(),
-    batchMassKg: dbl(),
-    hydrogenContentPpm: dbl(),
-    pourDate: ts(),
-    isQualified: bool(),
-    cartridgeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    alloyGrade: str(),
+    massKg: dbl(),
+    pourTemperatureC: dbl(),
+    qualificationStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objCastPart = defineObject({
-  apiName: "CastPart",
-  displayName: "Cast Part (鋳造品)",
-  pluralDisplayName: "Cast Part (鋳造品)s",
-  description: "A single cast aluminum structural component produced via HPDC.",
-  primaryKeyPropertyApiName: "partId",
-  titlePropertyApiName: "partId",
+export const objCastingDie = defineObject({
+  apiName: "CastingDie",
+  displayName: "Casting Die",
+  pluralDisplayName: "Casting Dies",
+  description: "A high-pressure die-casting die or mold assembly rated for clamping force and shot count.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    partId: str(),
-    partDesignation: str(),
-    partMassKg: dbl(),
-    castDate: ts(),
-    trimDate: ts(),
-    ndtResult: str(),
-    isAttested: bool(),
-    dieId: str(),
-    meltBatchId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDieAttestation = defineObject({
-  apiName: "DieAttestation",
-  displayName: "Die Attestation (鋳型証書)",
-  pluralDisplayName: "Die Attestation (鋳型証書)s",
-  description: "A formal attestation record certifying the condition and qualification of a casting die.",
-  primaryKeyPropertyApiName: "attestationId",
-  titlePropertyApiName: "attestationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    attestationId: str(),
-    attestationDate: ts(),
-    inspectorId: str(),
-    attestationResult: str(),
-    notes: str(),
-    nextReviewDate: ts(),
-    dieId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPartAttestation = defineObject({
-  apiName: "PartAttestation",
-  displayName: "Part Attestation (部品証書)",
-  pluralDisplayName: "Part Attestation (部品証書)s",
-  description: "A formal attestation record certifying the quality and conformity of a cast part.",
-  primaryKeyPropertyApiName: "partAttestationId",
-  titlePropertyApiName: "partAttestationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    partAttestationId: str(),
-    attestationDate: ts(),
-    inspectorId: str(),
-    conformanceGrade: str(),
-    alloyAttestationRef: str(),
-    isReleased: bool(),
-    partId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    dieSerial: str(),
+    clampForceTon: int(),
+    maxShotCount: int(),
+    currentShotCount: int(),
+    isOperational: bool(),
+    lastInspectionAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -210,30 +180,158 @@ export const objPartAttestation = defineObject({
 
 export const objCartridgeRecord = defineObject({
   apiName: "CartridgeRecord",
-  displayName: "Cartridge Record (カートリッジ記録)",
-  pluralDisplayName: "Cartridge Record (カートリッジ記録)s",
-  description: "A record tracking the lifecycle of a magnesium or alloy cartridge used in the HPDC process.",
-  primaryKeyPropertyApiName: "cartridgeId",
-  titlePropertyApiName: "cartridgeId",
+  displayName: "Cartridge Record",
+  pluralDisplayName: "Cartridge Records",
+  description: "A magnesium alloy cartridge used in HPDC feedstock handling, tracked through its lifecycle from handling to end-of-life.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    cartridgeId: str(),
-    cartridgeType: str(),
-    fillDate: ts(),
-    eolDate: ts(),
-    usageCount: int(),
+    entityId: str(),
+    cartridgeSerial: str(),
+    fillMassKg: dbl(),
+    handlingState: str(),
     isDisposed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    disposalTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkDieProducesPart = defineLink({
-  apiName: "dieProducesPart",
+export const objCastPart = defineObject({
+  apiName: "CastPart",
+  displayName: "Cast Part",
+  pluralDisplayName: "Cast Parts",
+  description: "A single cast component produced from a die shot, representing a structural element such as a wadachi body section or tatekata frame.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    partNumber: str(),
+    massKg: dbl(),
+    trimQcResult: str(),
+    ndtResult: str(),
+    heatTreatmentProfile: str(),
+    producedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDieAttestation = defineObject({
+  apiName: "DieAttestation",
+  displayName: "Die Attestation",
+  pluralDisplayName: "Die Attestations",
+  description: "An attestation record certifying the operational readiness and inspection status of a casting die.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    attestationDigest: str(),
+    isVerified: bool(),
+    issuedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objPartAttestation = defineObject({
+  apiName: "PartAttestation",
+  displayName: "Part Attestation",
+  pluralDisplayName: "Part Attestations",
+  description: "An attestation record certifying the quality and conformance of a cast part against specification.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    attestationDigest: str(),
+    conformanceGrade: str(),
+    isEgressPermitted: bool(),
+    issuedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkMeltStockFeedsDie = defineLink({
+  apiName: "meltStockFeedsDie",
+  one: {
+    object: objMeltStock,
+    metadata: {
+      apiName: "feedingMeltStocks",
+      displayName: "feedingMeltStocks",
+      pluralDisplayName: "feedingMeltStocks",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCastingDie,
+    metadata: {
+      apiName: "fedByMeltStocks",
+      displayName: "fedByMeltStocks",
+      pluralDisplayName: "fedByMeltStocks",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCartridgeFeedsMeltStock = defineLink({
+  apiName: "cartridgeFeedsMeltStock",
+  one: {
+    object: objCartridgeRecord,
+    metadata: {
+      apiName: "feedingCartridges",
+      displayName: "feedingCartridges",
+      pluralDisplayName: "feedingCartridges",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMeltStock,
+    metadata: {
+      apiName: "fedByCartridges",
+      displayName: "fedByCartridges",
+      pluralDisplayName: "fedByCartridges",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkDieProducesCastPart = defineLink({
+  apiName: "dieProducesCastPart",
   one: {
     object: objCastingDie,
     metadata: {
@@ -252,34 +350,11 @@ export const linkDieProducesPart = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "dieId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkMeltStockFeedsPart = defineLink({
-  apiName: "meltStockFeedsPart",
-  one: {
-    object: objMeltStock,
-    metadata: {
-      apiName: "fedParts",
-      displayName: "fedParts",
-      pluralDisplayName: "fedParts",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCastPart,
-    metadata: {
-      apiName: "sourceMeltStock",
-      displayName: "sourceMeltStock",
-      pluralDisplayName: "sourceMeltStock",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "meltBatchId",
-});
-
-export const linkDieHasAttestation = defineLink({
-  apiName: "dieHasAttestation",
+export const linkDieAttestedByDieAttestation = defineLink({
+  apiName: "dieAttestedByDieAttestation",
   one: {
     object: objCastingDie,
     metadata: {
@@ -298,11 +373,11 @@ export const linkDieHasAttestation = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "dieId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkPartHasAttestation = defineLink({
-  apiName: "partHasAttestation",
+export const linkCastPartAttestedByPartAttestation = defineLink({
+  apiName: "castPartAttestedByPartAttestation",
   one: {
     object: objCastPart,
     metadata: {
@@ -321,43 +396,85 @@ export const linkPartHasAttestation = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "partId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCartridgeUsedInMelt = defineLink({
-  apiName: "cartridgeUsedInMelt",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "igataHpdcMegacastingToRepositoryAnchor",
   one: {
-    object: objCartridgeRecord,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "usedInMeltBatches",
-      displayName: "usedInMeltBatches",
-      pluralDisplayName: "usedInMeltBatches",
+      apiName: "igataHpdcMegacastingGovernedRecords",
+      displayName: "igataHpdcMegacastingGovernedRecords",
+      pluralDisplayName: "igataHpdcMegacastingGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMeltStock,
     metadata: {
-      apiName: "sourceCartridge",
-      displayName: "sourceCartridge",
-      pluralDisplayName: "sourceCartridge",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "cartridgeId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "igataHpdcMegacastingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "igataHpdcMegacastingDomainItems",
+      displayName: "igataHpdcMegacastingDomainItems",
+      pluralDisplayName: "igataHpdcMegacastingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMeltStock,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionQualifyMeltStock = defineCreateObjectAction({
+  objectType: objMeltStock,
+  apiName: "qualify-melt-stock",
+  displayName: "Qualify Melt Stock",
+  description: "Transitions a melt stock batch from PENDING to QUALIFIED after alloy composition and temperature verification.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    alloyGrade: reqStr(),
+    massKg: reqDbl(),
+    pourTemperatureC: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionIssueDieAttestation = defineCreateObjectAction({
   objectType: objDieAttestation,
   apiName: "issue-die-attestation",
   displayName: "Issue Die Attestation",
-  description: "Issue a formal attestation certifying the condition and qualification of a casting die.",
+  description: "Issues a new attestation for a casting die after NDT inspection and shot-count validation.",
   status: "active",
   parameterConfiguration: {
-    attestationId: reqStr(),
-    attestationDate: reqTs(),
-    inspectorId: reqStr(),
-    attestationResult: reqStr(),
+    entityId: reqStr(),
+    attestationDigest: reqStr(),
+    isVerified: reqBool(),
+    issuedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -370,32 +487,13 @@ export const actionReleaseCastPart = defineCreateObjectAction({
   objectType: objCastPart,
   apiName: "release-cast-part",
   displayName: "Release Cast Part",
-  description: "Mark a cast part as released for downstream use after passing NDT and trim QC.",
+  description: "Releases a cast part from production after trim QC and NDT inspection pass.",
   status: "active",
   parameterConfiguration: {
-    partId: reqStr(),
-    partDesignation: reqStr(),
-    partMassKg: reqDbl(),
-    castDate: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionQualifyMeltStock = defineCreateObjectAction({
-  objectType: objMeltStock,
-  apiName: "qualify-melt-stock",
-  displayName: "Qualify Melt Stock",
-  description: "Mark a melt batch as quality-qualified based on hydrogen content and temperature checks.",
-  status: "active",
-  parameterConfiguration: {
-    meltBatchId: reqStr(),
-    alloyComposition: reqStr(),
-    meltTemperatureC: reqDbl(),
-    batchMassKg: reqDbl(),
+    entityId: reqStr(),
+    partNumber: reqStr(),
+    massKg: reqDbl(),
+    trimQcResult: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -408,13 +506,13 @@ export const actionDisposeCartridge = defineCreateObjectAction({
   objectType: objCartridgeRecord,
   apiName: "dispose-cartridge",
   displayName: "Dispose Cartridge",
-  description: "Record end-of-life disposal of a cartridge and increment usage tracking.",
+  description: "Marks a magnesium cartridge as disposed at end-of-life and records the disposal timestamp.",
   status: "active",
   parameterConfiguration: {
-    cartridgeId: reqStr(),
-    cartridgeType: reqStr(),
-    fillDate: reqTs(),
-    eolDate: reqTs(),
+    entityId: reqStr(),
+    cartridgeSerial: reqStr(),
+    fillMassKg: reqDbl(),
+    handlingState: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -427,13 +525,13 @@ export const actionIssuePartAttestation = defineCreateObjectAction({
   objectType: objPartAttestation,
   apiName: "issue-part-attestation",
   displayName: "Issue Part Attestation",
-  description: "Issue a formal attestation certifying the quality and conformity of a cast part.",
+  description: "Issues a conformance attestation for a released cast part with egress permission flag.",
   status: "active",
   parameterConfiguration: {
-    partAttestationId: reqStr(),
-    attestationDate: reqTs(),
-    inspectorId: reqStr(),
+    entityId: reqStr(),
+    attestationDigest: reqStr(),
     conformanceGrade: reqStr(),
+    isEgressPermitted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

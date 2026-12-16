@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.igatahpdcdiecasting.ontology
+(ontology cloud.itonami.igatahpdcmegacasting.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-igata")
-  (:iri-base "https://itonami.cloud/ns/igata-hpdc-die-casting#")
+  (:iri-base "https://itonami.cloud/ns/igata-hpdc-megacasting#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :igata-hpdc-die-casting/CastingDie
+  (class :igata-hpdc-megacasting/MeltStock
     (:extends [:kotoba/Resource])
-    (:implements [:igata-hpdc-die-casting/DomainGovernedArtifact])
-    (:primary-key :igata-hpdc-die-casting/dieId)
-    (:required [:igata-hpdc-die-casting/dieId :igata-hpdc-die-casting/dieDesignation :igata-hpdc-die-casting/clampForceTon :igata-hpdc-die-casting/alloyGrade :igata-hpdc-die-casting/maxPartMassKg :igata-hpdc-die-casting/dieLengthMm :igata-hpdc-die-casting/dieWidthMm])
-    (:invariant "isOperational == true implies exists a DieAttestation with attestationResult == 'PASS' and nextReviewDate > now()")
-    (:meaning "Enforces that a CastingDie cannot be marked operational without a valid, non-expired DieAttestation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :igata-hpdc-megacasting/entityId)
+    (:required [:igata-hpdc-megacasting/entityId :igata-hpdc-megacasting/alloyGrade :igata-hpdc-megacasting/massKg :igata-hpdc-megacasting/pourTemperatureC :igata-hpdc-megacasting/qualificationStatus])
+    (:invariant "A CastingDie may only receive melt stock from batches where qualificationStatus equals QUALIFIED.")
+    (:meaning "Invariant gate ensuring melt stock is qualified before die feeding"))
 
-  (class :igata-hpdc-die-casting/MeltStock
+  (class :igata-hpdc-megacasting/CastingDie
     (:extends [:kotoba/Resource])
-    (:implements [:igata-hpdc-die-casting/DomainGovernedArtifact])
-    (:primary-key :igata-hpdc-die-casting/meltBatchId)
-    (:required [:igata-hpdc-die-casting/meltBatchId :igata-hpdc-die-casting/alloyComposition :igata-hpdc-die-casting/meltTemperatureC :igata-hpdc-die-casting/batchMassKg :igata-hpdc-die-casting/hydrogenContentPpm :igata-hpdc-die-casting/pourDate :igata-hpdc-die-casting/isQualified :igata-hpdc-die-casting/cartridgeId])
-    (:invariant "isQualified == true implies hydrogenContentPpm < 0.05 and meltTemperatureC within [660, 720]")
-    (:meaning "Ensures that a MeltStock batch must pass hydrogen content and temperature qualification before feeding into casting."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :igata-hpdc-megacasting/entityId)
+    (:required [:igata-hpdc-megacasting/entityId :igata-hpdc-megacasting/dieSerial :igata-hpdc-megacasting/clampForceTon :igata-hpdc-megacasting/maxShotCount :igata-hpdc-megacasting/currentShotCount :igata-hpdc-megacasting/isOperational :igata-hpdc-megacasting/lastInspectionAt])
+    (:invariant "A CartridgeRecord must transition LOADED → CONSUMED → EOL in order; dispose-cartridge may only fire when handlingState is CONSUMED.")
+    (:meaning "Lifecycle state machine invariant for cartridge handling"))
 
-  (class :igata-hpdc-die-casting/CastPart
+  (class :igata-hpdc-megacasting/CartridgeRecord
     (:extends [:kotoba/Resource])
-    (:implements [:igata-hpdc-die-casting/DomainGovernedArtifact])
-    (:primary-key :igata-hpdc-die-casting/partId)
-    (:required [:igata-hpdc-die-casting/partId :igata-hpdc-die-casting/partDesignation :igata-hpdc-die-casting/partMassKg :igata-hpdc-die-casting/castDate :igata-hpdc-die-casting/trimDate :igata-hpdc-die-casting/ndtResult :igata-hpdc-die-casting/isAttested :igata-hpdc-die-casting/dieId :igata-hpdc-die-casting/meltBatchId])
-    (:invariant "isAttested == true implies exists PartAttestation with isReleased == true and linked DieAttestation is valid")
-    (:meaning "Guarantees that a CastPart cannot be released without a PartAttestation linked to a valid DieAttestation and qualified MeltStock."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :igata-hpdc-megacasting/entityId)
+    (:required [:igata-hpdc-megacasting/entityId :igata-hpdc-megacasting/cartridgeSerial :igata-hpdc-megacasting/fillMassKg :igata-hpdc-megacasting/handlingState :igata-hpdc-megacasting/isDisposed :igata-hpdc-megacasting/disposalTimestamp])
+    (:invariant "A CastingDie must not produce CastParts when currentShotCount exceeds maxShotCount; isOperational must be set to false.")
+    (:meaning "Safety invariant preventing die operation beyond rated shot count"))
 
-  (class :igata-hpdc-die-casting/DieAttestation
+  (class :igata-hpdc-megacasting/CastPart
     (:extends [:kotoba/Resource])
-    (:implements [:igata-hpdc-die-casting/DomainGovernedArtifact])
-    (:primary-key :igata-hpdc-die-casting/attestationId)
-    (:required [:igata-hpdc-die-casting/attestationId :igata-hpdc-die-casting/attestationDate :igata-hpdc-die-casting/inspectorId :igata-hpdc-die-casting/attestationResult :igata-hpdc-die-casting/notes :igata-hpdc-die-casting/nextReviewDate :igata-hpdc-die-casting/dieId])
-    (:invariant "isDisposed == true implies eolDate is not null and usageCount >= 0")
-    (:meaning "Prevents reuse of a CartridgeRecord once it has reached end-of-life or exceeded usage limits."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :igata-hpdc-megacasting/entityId)
+    (:required [:igata-hpdc-megacasting/entityId :igata-hpdc-megacasting/partNumber :igata-hpdc-megacasting/massKg :igata-hpdc-megacasting/trimQcResult :igata-hpdc-megacasting/ndtResult :igata-hpdc-megacasting/heatTreatmentProfile :igata-hpdc-megacasting/producedAt])
+    (:invariant "Every DieAttestation and PartAttestation must carry a non-empty attestationDigest; isVerified must remain false until external verification")
+    (:meaning "Cryptographic binding invariant for attestation integrity"))
 
-  (class :igata-hpdc-die-casting/PartAttestation
+  (class :igata-hpdc-megacasting/DieAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:igata-hpdc-die-casting/DomainGovernedArtifact])
-    (:primary-key :igata-hpdc-die-casting/partAttestationId)
-    (:required [:igata-hpdc-die-casting/partAttestationId :igata-hpdc-die-casting/attestationDate :igata-hpdc-die-casting/inspectorId :igata-hpdc-die-casting/conformanceGrade :igata-hpdc-die-casting/alloyAttestationRef :igata-hpdc-die-casting/isReleased :igata-hpdc-die-casting/partId])
-    (:invariant "CastPart.partMassKg <= CastingDie.maxPartMassKg for all linked parts")
-    (:meaning "Enforces the R0 mass limit on single-piece castings to prevent over-capacity operation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :igata-hpdc-megacasting/entityId)
+    (:required [:igata-hpdc-megacasting/entityId :igata-hpdc-megacasting/attestationDigest :igata-hpdc-megacasting/isVerified :igata-hpdc-megacasting/issuedAt])
+    (:invariant "A PartAttestation may only set isEgressPermitted to true when conformanceGrade is A or B and the attested CastPart has trimQcResult equal to")
+    (:meaning "Green-Cross ADR-2608130100 egress posture invariant"))
 
-  (class :igata-hpdc-die-casting/CartridgeRecord
+  (class :igata-hpdc-megacasting/PartAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:igata-hpdc-die-casting/DomainGovernedArtifact])
-    (:primary-key :igata-hpdc-die-casting/cartridgeId)
-    (:required [:igata-hpdc-die-casting/cartridgeId :igata-hpdc-die-casting/cartridgeType :igata-hpdc-die-casting/fillDate :igata-hpdc-die-casting/eolDate :igata-hpdc-die-casting/usageCount :igata-hpdc-die-casting/isDisposed])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :igata-hpdc-megacasting/entityId)
+    (:required [:igata-hpdc-megacasting/entityId :igata-hpdc-megacasting/attestationDigest :igata-hpdc-megacasting/conformanceGrade :igata-hpdc-megacasting/isEgressPermitted :igata-hpdc-megacasting/issuedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record tracking the lifecycle of a magnesium or alloy cartridge used in the HPDC process."))
+    (:meaning "An attestation record certifying the quality and conformance of a cast part against specification."))
 
-  (relation :igata-hpdc-die-casting/dieProducesPart
-    (:from :igata-hpdc-die-casting/CastingDie)
-    (:to :igata-hpdc-die-casting/CastPart)
-    (:foreign-key :igata-hpdc-die-casting/dieId))
+  (relation :igata-hpdc-megacasting/meltStockFeedsDie
+    (:from :igata-hpdc-megacasting/MeltStock)
+    (:to :igata-hpdc-megacasting/CastingDie)
+    (:foreign-key :igata-hpdc-megacasting/entityId))
 
-  (relation :igata-hpdc-die-casting/meltStockFeedsPart
-    (:from :igata-hpdc-die-casting/MeltStock)
-    (:to :igata-hpdc-die-casting/CastPart)
-    (:foreign-key :igata-hpdc-die-casting/meltBatchId))
+  (relation :igata-hpdc-megacasting/cartridgeFeedsMeltStock
+    (:from :igata-hpdc-megacasting/CartridgeRecord)
+    (:to :igata-hpdc-megacasting/MeltStock)
+    (:foreign-key :igata-hpdc-megacasting/entityId))
 
-  (relation :igata-hpdc-die-casting/dieHasAttestation
-    (:from :igata-hpdc-die-casting/CastingDie)
-    (:to :igata-hpdc-die-casting/DieAttestation)
-    (:foreign-key :igata-hpdc-die-casting/dieId))
+  (relation :igata-hpdc-megacasting/dieProducesCastPart
+    (:from :igata-hpdc-megacasting/CastingDie)
+    (:to :igata-hpdc-megacasting/CastPart)
+    (:foreign-key :igata-hpdc-megacasting/entityId))
 
-  (relation :igata-hpdc-die-casting/partHasAttestation
-    (:from :igata-hpdc-die-casting/CastPart)
-    (:to :igata-hpdc-die-casting/PartAttestation)
-    (:foreign-key :igata-hpdc-die-casting/partId))
+  (relation :igata-hpdc-megacasting/dieAttestedByDieAttestation
+    (:from :igata-hpdc-megacasting/CastingDie)
+    (:to :igata-hpdc-megacasting/DieAttestation)
+    (:foreign-key :igata-hpdc-megacasting/entityId))
 
-  (relation :igata-hpdc-die-casting/cartridgeUsedInMelt
-    (:from :igata-hpdc-die-casting/CartridgeRecord)
-    (:to :igata-hpdc-die-casting/MeltStock)
-    (:foreign-key :igata-hpdc-die-casting/cartridgeId))
+  (relation :igata-hpdc-megacasting/castPartAttestedByPartAttestation
+    (:from :igata-hpdc-megacasting/CastPart)
+    (:to :igata-hpdc-megacasting/PartAttestation)
+    (:foreign-key :igata-hpdc-megacasting/entityId))
 
-  (action :igata-hpdc-die-casting/issue-die-attestation
-    (:target :igata-hpdc-die-casting/DieAttestation)
+  (cross-relation :igata-hpdc-megacasting/igataHpdcMegacastingToRepositoryAnchor
+    (:from :igata-hpdc-megacasting/MeltStock)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :igata-hpdc-megacasting/repositoryAnchorId))
+
+  (cross-relation :igata-hpdc-megacasting/igataHpdcMegacastingToCanonicalParent
+    (:from :igata-hpdc-megacasting/MeltStock)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :igata-hpdc-megacasting/canonicalTargetId))
+
+  (action :igata-hpdc-megacasting/qualify-melt-stock
+    (:target :igata-hpdc-megacasting/MeltStock)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Issue a formal attestation certifying the condition and qualification of a casting die."))
+    (:meaning "Transitions a melt stock batch from PENDING to QUALIFIED after alloy composition and temperature verification."))
 
-  (action :igata-hpdc-die-casting/release-cast-part
-    (:target :igata-hpdc-die-casting/CastPart)
+  (action :igata-hpdc-megacasting/issue-die-attestation
+    (:target :igata-hpdc-megacasting/DieAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a cast part as released for downstream use after passing NDT and trim QC."))
+    (:meaning "Issues a new attestation for a casting die after NDT inspection and shot-count validation."))
 
-  (action :igata-hpdc-die-casting/qualify-melt-stock
-    (:target :igata-hpdc-die-casting/MeltStock)
+  (action :igata-hpdc-megacasting/release-cast-part
+    (:target :igata-hpdc-megacasting/CastPart)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a melt batch as quality-qualified based on hydrogen content and temperature checks."))
+    (:meaning "Releases a cast part from production after trim QC and NDT inspection pass."))
 
-  (action :igata-hpdc-die-casting/dispose-cartridge
-    (:target :igata-hpdc-die-casting/CartridgeRecord)
+  (action :igata-hpdc-megacasting/dispose-cartridge
+    (:target :igata-hpdc-megacasting/CartridgeRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record end-of-life disposal of a cartridge and increment usage tracking."))
+    (:meaning "Marks a magnesium cartridge as disposed at end-of-life and records the disposal timestamp."))
 
-  (action :igata-hpdc-die-casting/issue-part-attestation
-    (:target :igata-hpdc-die-casting/PartAttestation)
+  (action :igata-hpdc-megacasting/issue-part-attestation
+    (:target :igata-hpdc-megacasting/PartAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Issue a formal attestation certifying the quality and conformity of a cast part."))
+    (:meaning "Issues a conformance attestation for a released cast part with egress permission flag."))
 
 )

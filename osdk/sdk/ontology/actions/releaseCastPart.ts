@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace releaseCastPart {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    castDate: {
-      displayName: 'CastDate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,17 +23,17 @@ export namespace releaseCastPart {
       nullable: false;
       type: 'timestamp';
     };
-    dieId: {
-      displayName: 'DieId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,17 +47,17 @@ export namespace releaseCastPart {
       nullable: false;
       type: 'string';
     };
-    isAttested: {
-      displayName: 'IsAttested';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    meltBatchId: {
-      displayName: 'MeltBatchId';
+    heatTreatmentProfile: {
+      displayName: 'HeatTreatmentProfile';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    massKg: {
+      displayName: 'MassKg';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     ndtResult: {
       displayName: 'NdtResult';
@@ -65,29 +65,35 @@ export namespace releaseCastPart {
       nullable: true;
       type: 'string';
     };
-    partDesignation: {
-      displayName: 'PartDesignation';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    partNumber: {
+      displayName: 'PartNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    partId: {
-      displayName: 'PartId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    partMassKg: {
-      displayName: 'PartMassKg';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    trimDate: {
-      displayName: 'TrimDate';
+    producedAt: {
+      displayName: 'ProducedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    trimQcResult: {
+      displayName: 'TrimQcResult';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -104,34 +110,36 @@ export namespace releaseCastPart {
   };
 
   /**
-   * Mark a cast part as released for downstream use after passing NDT and trim QC.
+   * Releases a cast part from production after trim QC and NDT inspection pass.
    */
   export interface Params {
-    readonly castDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dieId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAttested?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly heatTreatmentProfile?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly meltBatchId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly massKg: ActionParam.PrimitiveType<'double'>;
 
     readonly ndtResult?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly partDesignation: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly partId: ActionParam.PrimitiveType<'string'>;
+    readonly partNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly partMassKg: ActionParam.PrimitiveType<'double'>;
+    readonly producedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly trimDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly trimQcResult: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,7 +149,7 @@ export namespace releaseCastPart {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a cast part as released for downstream use after passing NDT and trim QC.
+     * Releases a cast part from production after trim QC and NDT inspection pass.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: releaseCastPart.Params,
@@ -156,32 +164,33 @@ export namespace releaseCastPart {
 }
 
 /**
- * Mark a cast part as released for downstream use after passing NDT and trim QC.
+ * Releases a cast part from production after trim QC and NDT inspection pass.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} castDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [dieId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAttested]
- * @param {ActionParam.PrimitiveType<"string">} [meltBatchId]
+ * @param {ActionParam.PrimitiveType<"string">} [heatTreatmentProfile]
+ * @param {ActionParam.PrimitiveType<"double">} massKg
  * @param {ActionParam.PrimitiveType<"string">} [ndtResult]
- * @param {ActionParam.PrimitiveType<"string">} partDesignation
- * @param {ActionParam.PrimitiveType<"string">} partId
- * @param {ActionParam.PrimitiveType<"double">} partMassKg
- * @param {ActionParam.PrimitiveType<"timestamp">} [trimDate]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} partNumber
+ * @param {ActionParam.PrimitiveType<"timestamp">} [producedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} trimQcResult
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface releaseCastPart extends ActionDefinition<releaseCastPart.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'releaseCastPart';
-    description: 'Mark a cast part as released for downstream use after passing NDT and trim QC.';
+    description: 'Releases a cast part from production after trim QC and NDT inspection pass.';
     displayName: 'Release Cast Part';
     modifiedEntities: {
       CastPart: {

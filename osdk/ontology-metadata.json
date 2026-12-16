@@ -2,7 +2,7 @@
   "actionTypes": {
     "dispose-cartridge": {
       "apiName": "dispose-cartridge",
-      "description": "Record end-of-life disposal of a cartridge and increment usage tracking.",
+      "description": "Marks a magnesium cartridge as disposed at end-of-life and records the disposal timestamp.",
       "displayName": "Dispose Cartridge",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
-        "cartridgeId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CartridgeId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "cartridgeType": {
+        "cartridgeSerial": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CartridgeType",
+          "displayName": "CartridgeSerial",
           "required": true,
           "typeClasses": []
         },
@@ -38,6 +38,15 @@
           "required": true,
           "typeClasses": []
         },
+        "disposalTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DisposalTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -47,12 +56,12 @@
           "required": true,
           "typeClasses": []
         },
-        "eolDate": {
+        "entityId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EolDate",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -83,12 +92,12 @@
             }
           }
         },
-        "fillDate": {
+        "fillMassKg": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "FillDate",
+          "displayName": "FillMassKg",
           "required": true,
           "typeClasses": []
         },
@@ -127,6 +136,15 @@
             }
           }
         },
+        "handlingState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HandlingState",
+          "required": true,
+          "typeClasses": []
+        },
         "isDisposed": {
           "dataType": {
             "type": "boolean"
@@ -136,21 +154,30 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "usageCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "UsageCount",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "issue-die-attestation": {
       "apiName": "issue-die-attestation",
-      "description": "Issue a formal attestation certifying the condition and qualification of a casting die.",
+      "description": "Issues a new attestation for a casting die after NDT inspection and shot-count validation.",
       "displayName": "Issue Die Attestation",
       "operations": [
         {
@@ -178,31 +205,22 @@
         }
       ],
       "parameters": {
-        "attestationDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AttestationDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "attestationId": {
+        "attestationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestationId",
+          "displayName": "AttestationDigest",
           "required": true,
           "typeClasses": []
         },
-        "attestationResult": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestationResult",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -214,21 +232,21 @@
           "required": true,
           "typeClasses": []
         },
-        "dieId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DieId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -294,30 +312,39 @@
             }
           }
         },
-        "inspectorId": {
+        "isVerified": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "InspectorId",
+          "displayName": "IsVerified",
           "required": true,
           "typeClasses": []
         },
-        "nextReviewDate": {
+        "issuedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "NextReviewDate",
-          "required": false,
+          "displayName": "IssuedAt",
+          "required": true,
           "typeClasses": []
         },
-        "notes": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Notes",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -345,7 +372,7 @@
     },
     "issue-part-attestation": {
       "apiName": "issue-part-attestation",
-      "description": "Issue a formal attestation certifying the quality and conformity of a cast part.",
+      "description": "Issues a conformance attestation for a released cast part with egress permission flag.",
       "displayName": "Issue Part Attestation",
       "operations": [
         {
@@ -354,22 +381,22 @@
         }
       ],
       "parameters": {
-        "alloyAttestationRef": {
+        "attestationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AlloyAttestationRef",
-          "required": false,
+          "displayName": "AttestationDigest",
+          "required": true,
           "typeClasses": []
         },
-        "attestationDate": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AttestationDate",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "conformanceGrade": {
@@ -399,6 +426,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -461,39 +497,39 @@
             }
           }
         },
-        "inspectorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InspectorId",
-          "required": true,
-          "typeClasses": []
-        },
-        "isReleased": {
+        "isEgressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReleased",
-          "required": false,
-          "typeClasses": []
-        },
-        "partAttestationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PartAttestationId",
+          "displayName": "IsEgressPermitted",
           "required": true,
           "typeClasses": []
         },
-        "partId": {
+        "issuedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssuedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PartId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -521,7 +557,7 @@
     },
     "qualify-melt-stock": {
       "apiName": "qualify-melt-stock",
-      "description": "Mark a melt batch as quality-qualified based on hydrogen content and temperature checks.",
+      "description": "Transitions a melt stock batch from PENDING to QUALIFIED after alloy composition and temperature verification.",
       "displayName": "Qualify Melt Stock",
       "operations": [
         {
@@ -530,30 +566,21 @@
         }
       ],
       "parameters": {
-        "alloyComposition": {
+        "alloyGrade": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AlloyComposition",
+          "displayName": "AlloyGrade",
           "required": true,
           "typeClasses": []
         },
-        "batchMassKg": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "BatchMassKg",
-          "required": true,
-          "typeClasses": []
-        },
-        "cartridgeId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CartridgeId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -572,6 +599,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -637,48 +673,48 @@
             }
           }
         },
-        "hydrogenContentPpm": {
+        "massKg": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "HydrogenContentPpm",
-          "required": false,
+          "displayName": "MassKg",
+          "required": true,
           "typeClasses": []
         },
-        "isQualified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsQualified",
-          "required": false,
-          "typeClasses": []
-        },
-        "meltBatchId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MeltBatchId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "meltTemperatureC": {
+        "pourTemperatureC": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "MeltTemperatureC",
+          "displayName": "PourTemperatureC",
           "required": true,
           "typeClasses": []
         },
-        "pourDate": {
+        "qualificationStatus": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PourDate",
+          "displayName": "QualificationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -706,7 +742,7 @@
     },
     "release-cast-part": {
       "apiName": "release-cast-part",
-      "description": "Mark a cast part as released for downstream use after passing NDT and trim QC.",
+      "description": "Releases a cast part from production after trim QC and NDT inspection pass.",
       "displayName": "Release Cast Part",
       "operations": [
         {
@@ -715,13 +751,13 @@
         }
       ],
       "parameters": {
-        "castDate": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CastDate",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -733,21 +769,21 @@
           "required": true,
           "typeClasses": []
         },
-        "dieId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DieId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -813,22 +849,22 @@
             }
           }
         },
-        "isAttested": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAttested",
-          "required": false,
-          "typeClasses": []
-        },
-        "meltBatchId": {
+        "heatTreatmentProfile": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MeltBatchId",
+          "displayName": "HeatTreatmentProfile",
           "required": false,
+          "typeClasses": []
+        },
+        "massKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MassKg",
+          "required": true,
           "typeClasses": []
         },
         "ndtResult": {
@@ -840,40 +876,49 @@
           "required": false,
           "typeClasses": []
         },
-        "partDesignation": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PartDesignation",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "partId": {
+        "partNumber": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PartId",
+          "displayName": "PartNumber",
           "required": true,
           "typeClasses": []
         },
-        "partMassKg": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PartMassKg",
-          "required": true,
-          "typeClasses": []
-        },
-        "trimDate": {
+        "producedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "TrimDate",
+          "displayName": "ProducedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "trimQcResult": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrimQcResult",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -901,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-igata under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CartridgeRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1020,10 +1057,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "usedInMeltBatches",
+          "apiName": "feedingCartridges",
           "cardinality": "MANY",
-          "displayName": "usedInMeltBatches",
-          "linkTypeRid": "ri.CartridgeRecord.cartridge-used-in-melt.MeltStock",
+          "displayName": "feedingCartridges",
+          "linkTypeRid": "ri.CartridgeRecord.cartridge-feeds-melt-stock.MeltStock",
           "objectTypeApiName": "MeltStock",
           "status": "ACTIVE"
         }
@@ -1032,34 +1069,34 @@
         "aliases": [],
         "apiName": "CartridgeRecord",
         "datasources": [],
-        "description": "A record tracking the lifecycle of a magnesium or alloy cartridge used in the HPDC process.",
-        "displayName": "Cartridge Record (カートリッジ記録)",
+        "description": "A magnesium alloy cartridge used in HPDC feedstock handling, tracked through its lifecycle from handling to end-of-life.",
+        "displayName": "Cartridge Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "cartridgeId",
+        "primaryKey": "entityId",
         "properties": {
-          "cartridgeId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CartridgeId",
-            "rid": "ri.CartridgeRecord.cartridgeId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CartridgeRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cartridgeType": {
+          "cartridgeSerial": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CartridgeType",
-            "rid": "ri.CartridgeRecord.cartridgeType",
+            "displayName": "CartridgeSerial",
+            "rid": "ri.CartridgeRecord.cartridgeSerial",
             "status": {
               "type": "active"
             },
@@ -1078,6 +1115,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "disposalTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DisposalTimestamp",
+            "rid": "ri.CartridgeRecord.disposalTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1090,12 +1139,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eolDate": {
+          "entityId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "EolDate",
-            "rid": "ri.CartridgeRecord.eolDate",
+            "displayName": "EntityId",
+            "rid": "ri.CartridgeRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1114,12 +1163,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fillDate": {
+          "fillMassKg": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "FillDate",
-            "rid": "ri.CartridgeRecord.fillDate",
+            "displayName": "FillMassKg",
+            "rid": "ri.CartridgeRecord.fillMassKg",
             "status": {
               "type": "active"
             },
@@ -1138,6 +1187,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "handlingState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HandlingState",
+            "rid": "ri.CartridgeRecord.handlingState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isDisposed": {
             "dataType": {
               "type": "boolean"
@@ -1150,24 +1211,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "updatedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "UpdatedAt",
-            "rid": "ri.CartridgeRecord.updatedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CartridgeRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "usageCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "UsageCount",
-            "rid": "ri.CartridgeRecord.usageCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CartridgeRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CartridgeRecord.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1189,14 +1262,14 @@
         },
         "rid": "ri.CartridgeRecord",
         "status": "ACTIVE",
-        "titleProperty": "cartridgeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CastPart": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1208,25 +1281,16 @@
           "apiName": "producingDie",
           "cardinality": "ONE",
           "displayName": "producingDie",
-          "foreignKeyPropertyApiName": "dieId",
-          "linkTypeRid": "ri.CastingDie.die-produces-part.CastPart",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CastingDie.die-produces-cast-part.CastPart",
           "objectTypeApiName": "CastingDie",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sourceMeltStock",
-          "cardinality": "ONE",
-          "displayName": "sourceMeltStock",
-          "foreignKeyPropertyApiName": "meltBatchId",
-          "linkTypeRid": "ri.MeltStock.melt-stock-feeds-part.CastPart",
-          "objectTypeApiName": "MeltStock",
           "status": "ACTIVE"
         },
         {
           "apiName": "attestations",
           "cardinality": "MANY",
           "displayName": "attestations",
-          "linkTypeRid": "ri.CastPart.part-has-attestation.PartAttestation",
+          "linkTypeRid": "ri.CastPart.cast-part-attested-by-part-attestation.PartAttestation",
           "objectTypeApiName": "PartAttestation",
           "status": "ACTIVE"
         }
@@ -1235,22 +1299,22 @@
         "aliases": [],
         "apiName": "CastPart",
         "datasources": [],
-        "description": "A single cast aluminum structural component produced via HPDC.",
-        "displayName": "Cast Part (鋳造品)",
+        "description": "A single cast component produced from a die shot, representing a structural element such as a wadachi body section or tatekata frame.",
+        "displayName": "Cast Part",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "partId",
+        "primaryKey": "entityId",
         "properties": {
-          "castDate": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CastDate",
-            "rid": "ri.CastPart.castDate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CastPart.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1269,24 +1333,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dieId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DieId",
-            "rid": "ri.CastPart.dieId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CastPart.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CastPart.entityId",
             "status": {
               "type": "active"
             },
@@ -1317,24 +1381,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAttested": {
+          "heatTreatmentProfile": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsAttested",
-            "rid": "ri.CastPart.isAttested",
+            "displayName": "HeatTreatmentProfile",
+            "rid": "ri.CastPart.heatTreatmentProfile",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meltBatchId": {
+          "massKg": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "MeltBatchId",
-            "rid": "ri.CastPart.meltBatchId",
+            "displayName": "MassKg",
+            "rid": "ri.CastPart.massKg",
             "status": {
               "type": "active"
             },
@@ -1353,48 +1417,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "partDesignation": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PartDesignation",
-            "rid": "ri.CastPart.partDesignation",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CastPart.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "partId": {
+          "partNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PartId",
-            "rid": "ri.CastPart.partId",
+            "displayName": "PartNumber",
+            "rid": "ri.CastPart.partNumber",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "partMassKg": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PartMassKg",
-            "rid": "ri.CastPart.partMassKg",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "trimDate": {
+          "producedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "TrimDate",
-            "rid": "ri.CastPart.trimDate",
+            "displayName": "ProducedAt",
+            "rid": "ri.CastPart.producedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CastPart.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trimQcResult": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrimQcResult",
+            "rid": "ri.CastPart.trimQcResult",
             "status": {
               "type": "active"
             },
@@ -1428,14 +1504,14 @@
         },
         "rid": "ri.CastPart",
         "status": "ACTIVE",
-        "titleProperty": "partId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CastingDie": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1444,10 +1520,19 @@
       },
       "linkTypes": [
         {
+          "apiName": "fedByMeltStocks",
+          "cardinality": "ONE",
+          "displayName": "fedByMeltStocks",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MeltStock.melt-stock-feeds-die.CastingDie",
+          "objectTypeApiName": "MeltStock",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "producedParts",
           "cardinality": "MANY",
           "displayName": "producedParts",
-          "linkTypeRid": "ri.CastingDie.die-produces-part.CastPart",
+          "linkTypeRid": "ri.CastingDie.die-produces-cast-part.CastPart",
           "objectTypeApiName": "CastPart",
           "status": "ACTIVE"
         },
@@ -1455,7 +1540,7 @@
           "apiName": "attestations",
           "cardinality": "MANY",
           "displayName": "attestations",
-          "linkTypeRid": "ri.CastingDie.die-has-attestation.DieAttestation",
+          "linkTypeRid": "ri.CastingDie.die-attested-by-die-attestation.DieAttestation",
           "objectTypeApiName": "DieAttestation",
           "status": "ACTIVE"
         }
@@ -1464,22 +1549,22 @@
         "aliases": [],
         "apiName": "CastingDie",
         "datasources": [],
-        "description": "A high-pressure die-casting die/mold used for forming aluminum structural components under clamp force.",
-        "displayName": "Casting Die (鋳型)",
+        "description": "A high-pressure die-casting die or mold assembly rated for clamping force and shot count.",
+        "displayName": "Casting Die",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "dieId",
+        "primaryKey": "entityId",
         "properties": {
-          "alloyGrade": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AlloyGrade",
-            "rid": "ri.CastingDie.alloyGrade",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CastingDie.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1488,7 +1573,7 @@
           },
           "clampForceTon": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
             "displayName": "ClampForceTon",
             "rid": "ri.CastingDie.clampForceTon",
@@ -1510,48 +1595,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dieDesignation": {
+          "currentShotCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CurrentShotCount",
+            "rid": "ri.CastingDie.currentShotCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dieSerial": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DieDesignation",
-            "rid": "ri.CastingDie.dieDesignation",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dieId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DieId",
-            "rid": "ri.CastingDie.dieId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dieLengthMm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DieLengthMm",
-            "rid": "ri.CastingDie.dieLengthMm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dieWidthMm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DieWidthMm",
-            "rid": "ri.CastingDie.dieWidthMm",
+            "displayName": "DieSerial",
+            "rid": "ri.CastingDie.dieSerial",
             "status": {
               "type": "active"
             },
@@ -1564,6 +1625,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CastingDie.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CastingDie.entityId",
             "status": {
               "type": "active"
             },
@@ -1594,12 +1667,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxPartMassKg": {
+          "isOperational": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "MaxPartMassKg",
-            "rid": "ri.CastingDie.maxPartMassKg",
+            "displayName": "IsOperational",
+            "rid": "ri.CastingDie.isOperational",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastInspectionAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastInspectionAt",
+            "rid": "ri.CastingDie.lastInspectionAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxShotCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MaxShotCount",
+            "rid": "ri.CastingDie.maxShotCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CastingDie.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CastingDie.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1633,14 +1754,14 @@
         },
         "rid": "ri.CastingDie",
         "status": "ACTIVE",
-        "titleProperty": "dieId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "DieAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1652,8 +1773,8 @@
           "apiName": "attestedDie",
           "cardinality": "ONE",
           "displayName": "attestedDie",
-          "foreignKeyPropertyApiName": "dieId",
-          "linkTypeRid": "ri.CastingDie.die-has-attestation.DieAttestation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CastingDie.die-attested-by-die-attestation.DieAttestation",
           "objectTypeApiName": "CastingDie",
           "status": "ACTIVE"
         }
@@ -1662,46 +1783,34 @@
         "aliases": [],
         "apiName": "DieAttestation",
         "datasources": [],
-        "description": "A formal attestation record certifying the condition and qualification of a casting die.",
-        "displayName": "Die Attestation (鋳型証書)",
+        "description": "An attestation record certifying the operational readiness and inspection status of a casting die.",
+        "displayName": "Die Attestation",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "attestationId",
+        "primaryKey": "entityId",
         "properties": {
-          "attestationDate": {
+          "attestationDigest": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AttestationDate",
-            "rid": "ri.DieAttestation.attestationDate",
+            "displayName": "AttestationDigest",
+            "rid": "ri.DieAttestation.attestationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attestationId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttestationId",
-            "rid": "ri.DieAttestation.attestationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "attestationResult": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AttestationResult",
-            "rid": "ri.DieAttestation.attestationResult",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DieAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1720,24 +1829,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dieId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DieId",
-            "rid": "ri.DieAttestation.dieId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.DieAttestation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.DieAttestation.entityId",
             "status": {
               "type": "active"
             },
@@ -1768,36 +1877,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectorId": {
+          "isVerified": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "InspectorId",
-            "rid": "ri.DieAttestation.inspectorId",
+            "displayName": "IsVerified",
+            "rid": "ri.DieAttestation.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nextReviewDate": {
+          "issuedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "NextReviewDate",
-            "rid": "ri.DieAttestation.nextReviewDate",
+            "displayName": "IssuedAt",
+            "rid": "ri.DieAttestation.issuedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "notes": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Notes",
-            "rid": "ri.DieAttestation.notes",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DieAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DieAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1831,14 +1952,14 @@
         },
         "rid": "ri.DieAttestation",
         "status": "ACTIVE",
-        "titleProperty": "attestationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MeltStock": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1847,20 +1968,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "fedParts",
+          "apiName": "feedingMeltStocks",
           "cardinality": "MANY",
-          "displayName": "fedParts",
-          "linkTypeRid": "ri.MeltStock.melt-stock-feeds-part.CastPart",
-          "objectTypeApiName": "CastPart",
+          "displayName": "feedingMeltStocks",
+          "linkTypeRid": "ri.MeltStock.melt-stock-feeds-die.CastingDie",
+          "objectTypeApiName": "CastingDie",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceCartridge",
+          "apiName": "fedByCartridges",
           "cardinality": "ONE",
-          "displayName": "sourceCartridge",
-          "foreignKeyPropertyApiName": "cartridgeId",
-          "linkTypeRid": "ri.CartridgeRecord.cartridge-used-in-melt.MeltStock",
+          "displayName": "fedByCartridges",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CartridgeRecord.cartridge-feeds-melt-stock.MeltStock",
           "objectTypeApiName": "CartridgeRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.igata-hpdc-megacasting-to-repository-anchor.MeltStock",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.igata-hpdc-megacasting-to-canonical-parent.MeltStock",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1868,46 +2007,34 @@
         "aliases": [],
         "apiName": "MeltStock",
         "datasources": [],
-        "description": "A batch of molten aluminum-silicon alloy prepared for HPDC casting.",
-        "displayName": "Melt Stock (溶湯)",
+        "description": "A batch of molten alloy (Al-Si or Mg) prepared for casting, tracked from raw input through qualification.",
+        "displayName": "Melt Stock",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "meltBatchId",
+        "primaryKey": "entityId",
         "properties": {
-          "alloyComposition": {
+          "alloyGrade": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AlloyComposition",
-            "rid": "ri.MeltStock.alloyComposition",
+            "displayName": "AlloyGrade",
+            "rid": "ri.MeltStock.alloyGrade",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "batchMassKg": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "BatchMassKg",
-            "rid": "ri.MeltStock.batchMassKg",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cartridgeId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CartridgeId",
-            "rid": "ri.MeltStock.cartridgeId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeltStock.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1938,6 +2065,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.MeltStock.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1962,60 +2101,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hydrogenContentPpm": {
+          "massKg": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "HydrogenContentPpm",
-            "rid": "ri.MeltStock.hydrogenContentPpm",
+            "displayName": "MassKg",
+            "rid": "ri.MeltStock.massKg",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isQualified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsQualified",
-            "rid": "ri.MeltStock.isQualified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "meltBatchId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MeltBatchId",
-            "rid": "ri.MeltStock.meltBatchId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeltStock.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meltTemperatureC": {
+          "pourTemperatureC": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "MeltTemperatureC",
-            "rid": "ri.MeltStock.meltTemperatureC",
+            "displayName": "PourTemperatureC",
+            "rid": "ri.MeltStock.pourTemperatureC",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pourDate": {
+          "qualificationStatus": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PourDate",
-            "rid": "ri.MeltStock.pourDate",
+            "displayName": "QualificationStatus",
+            "rid": "ri.MeltStock.qualificationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeltStock.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2049,14 +2188,14 @@
         },
         "rid": "ri.MeltStock",
         "status": "ACTIVE",
-        "titleProperty": "meltBatchId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PartAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2068,8 +2207,8 @@
           "apiName": "attestedPart",
           "cardinality": "ONE",
           "displayName": "attestedPart",
-          "foreignKeyPropertyApiName": "partId",
-          "linkTypeRid": "ri.CastPart.part-has-attestation.PartAttestation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CastPart.cast-part-attested-by-part-attestation.PartAttestation",
           "objectTypeApiName": "CastPart",
           "status": "ACTIVE"
         }
@@ -2078,34 +2217,34 @@
         "aliases": [],
         "apiName": "PartAttestation",
         "datasources": [],
-        "description": "A formal attestation record certifying the quality and conformity of a cast part.",
-        "displayName": "Part Attestation (部品証書)",
+        "description": "An attestation record certifying the quality and conformance of a cast part against specification.",
+        "displayName": "Part Attestation",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "partAttestationId",
+        "primaryKey": "entityId",
         "properties": {
-          "alloyAttestationRef": {
+          "attestationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AlloyAttestationRef",
-            "rid": "ri.PartAttestation.alloyAttestationRef",
+            "displayName": "AttestationDigest",
+            "rid": "ri.PartAttestation.attestationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attestationDate": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AttestationDate",
-            "rid": "ri.PartAttestation.attestationDate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PartAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2148,6 +2287,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.PartAttestation.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2172,48 +2323,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InspectorId",
-            "rid": "ri.PartAttestation.inspectorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isReleased": {
+          "isEgressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReleased",
-            "rid": "ri.PartAttestation.isReleased",
+            "displayName": "IsEgressPermitted",
+            "rid": "ri.PartAttestation.isEgressPermitted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "partAttestationId": {
+          "issuedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "PartAttestationId",
-            "rid": "ri.PartAttestation.partAttestationId",
+            "displayName": "IssuedAt",
+            "rid": "ri.PartAttestation.issuedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "partId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PartId",
-            "rid": "ri.PartAttestation.partId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PartAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PartAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2247,57 +2398,179 @@
         },
         "rid": "ri.PartAttestation",
         "status": "ACTIVE",
-        "titleProperty": "partAttestationId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "igataHpdcMegacastingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "igataHpdcMegacastingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.igata-hpdc-megacasting-to-repository-anchor.MeltStock",
+          "objectTypeApiName": "MeltStock",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "igataHpdcMegacastingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "igataHpdcMegacastingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.igata-hpdc-megacasting-to-canonical-parent.MeltStock",
+          "objectTypeApiName": "MeltStock",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiIgata",
-    "description": "Ontology for high-pressure die-casting (HPDC) megacasting operations covering die lifecycle, alloy melt management, part attestation, and NDT inspection workflows.",
-    "displayName": "Igata HPDC Die-Casting Ontology",
+    "description": "High-pressure die-casting ontology for magnesium and aluminium megacasting operations covering melt stock, casting dies, cartridges, cast parts, and attestation records.",
+    "displayName": "Igata HPDC Megacasting Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-igata-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

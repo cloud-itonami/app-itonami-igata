@@ -15,7 +15,9 @@ export {
   CastingDie,
   CastPart,
   DieAttestation,
+  RepositoryAnchor,
   MeltStock,
+  SekaiShushuDomain,
   PartAttestation,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
