@@ -17,17 +17,17 @@ import type {
 
 export namespace DieAttestation {
   export type PropertyKeys =
-    | 'attestationDate'
-    | 'attestationId'
-    | 'attestationResult'
+    | 'attestationDigest'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dieId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectorId'
-    | 'nextReviewDate'
-    | 'notes'
+    | 'issuedAt'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,21 +39,15 @@ export namespace DieAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationDate'
+     *   display name: 'AttestationDigest'
      */
-    readonly attestationDate: $PropType['timestamp'] | undefined;
+    readonly attestationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AttestationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'AttestationResult'
-     */
-    readonly attestationResult: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,15 +57,15 @@ export namespace DieAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'DieId'
-     */
-    readonly dieId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +81,27 @@ export namespace DieAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'InspectorId'
+     *   display name: 'IssuedAt'
      */
-    readonly inspectorId: $PropType['string'] | undefined;
+    readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NextReviewDate'
+     *   display name: 'IsVerified'
      */
-    readonly nextReviewDate: $PropType['timestamp'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,17 +135,17 @@ export interface DieAttestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DieAttestation';
-  primaryKeyApiName: 'attestationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DieAttestation.ObjectSet;
     props: DieAttestation.Props;
     linksType: DieAttestation.Links;
     strictProps: DieAttestation.StrictProps;
-    requiredProps: 'attestationId';
+    requiredProps: 'entityId';
     apiName: 'DieAttestation';
-    description: 'A formal attestation record certifying the condition and qualification of a casting die.';
-    displayName: 'Die Attestation (鋳型証書)';
+    description: 'An attestation record certifying the operational readiness and inspection status of a casting die.';
+    displayName: 'Die Attestation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +153,30 @@ export interface DieAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attestedDie: $ObjectMetadata.Link<CastingDie, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'attestationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationDate'
+       *   display name: 'AttestationDigest'
        */
-      attestationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AttestationId'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AttestationResult'
-       */
-      attestationResult: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +186,15 @@ export interface DieAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DieId'
-       */
-      dieId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +210,27 @@ export interface DieAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectorId'
+       *   display name: 'IssuedAt'
        */
-      inspectorId: $PropertyDef<'string', 'nullable', 'single'>;
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NextReviewDate'
+       *   display name: 'IsVerified'
        */
-      nextReviewDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'OntologyVerificationState'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +246,7 @@ export interface DieAttestation extends $ObjectTypeDefinition {
     };
     rid: 'ri.DieAttestation';
     status: 'ACTIVE';
-    titleProperty: 'attestationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +256,7 @@ export const DieAttestation = {
   type: 'object',
   apiName: 'DieAttestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'attestationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DieAttestation',

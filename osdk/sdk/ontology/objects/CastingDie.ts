@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { MeltStock } from './MeltStock.js';
 import type { CastPart } from './CastPart.js';
 import type { DieAttestation } from './DieAttestation.js';
 import type {
@@ -18,22 +19,26 @@ import type {
 
 export namespace CastingDie {
   export type PropertyKeys =
-    | 'alloyGrade'
+    | 'canonicalTargetId'
     | 'clampForceTon'
     | 'createdAt'
-    | 'dieDesignation'
-    | 'dieId'
-    | 'dieLengthMm'
-    | 'dieWidthMm'
+    | 'currentShotCount'
+    | 'dieSerial'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'maxPartMassKg'
+    | 'isOperational'
+    | 'lastInspectionAt'
+    | 'maxShotCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly attestations: DieAttestation.ObjectSet;
+    readonly fedByMeltStocks: $SingleLinkAccessor<MeltStock>;
     readonly producedParts: CastPart.ObjectSet;
   }
 
@@ -41,15 +46,15 @@ export namespace CastingDie {
     /**
      *   property status: active
      *
-     *   display name: 'AlloyGrade'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly alloyGrade: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ClampForceTon'
      */
-    readonly clampForceTon: $PropType['double'] | undefined;
+    readonly clampForceTon: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -59,33 +64,27 @@ export namespace CastingDie {
     /**
      *   property status: active
      *
-     *   display name: 'DieDesignation'
+     *   display name: 'CurrentShotCount'
      */
-    readonly dieDesignation: $PropType['string'] | undefined;
+    readonly currentShotCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DieId'
+     *   display name: 'DieSerial'
      */
-    readonly dieId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DieLengthMm'
-     */
-    readonly dieLengthMm: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DieWidthMm'
-     */
-    readonly dieWidthMm: $PropType['double'] | undefined;
+    readonly dieSerial: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -101,9 +100,33 @@ export namespace CastingDie {
     /**
      *   property status: active
      *
-     *   display name: 'MaxPartMassKg'
+     *   display name: 'IsOperational'
      */
-    readonly maxPartMassKg: $PropType['double'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastInspectionAt'
+     */
+    readonly lastInspectionAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaxShotCount'
+     */
+    readonly maxShotCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,17 +160,17 @@ export interface CastingDie extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CastingDie';
-  primaryKeyApiName: 'dieId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CastingDie.ObjectSet;
     props: CastingDie.Props;
     linksType: CastingDie.Links;
     strictProps: CastingDie.StrictProps;
-    requiredProps: 'dieId';
+    requiredProps: 'entityId';
     apiName: 'CastingDie';
-    description: 'A high-pressure die-casting die/mold used for forming aluminum structural components under clamp force.';
-    displayName: 'Casting Die (鋳型)';
+    description: 'A high-pressure die-casting die or mold assembly rated for clamping force and shot count.';
+    displayName: 'Casting Die';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +178,32 @@ export interface CastingDie extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attestations: $ObjectMetadata.Link<DieAttestation, true>;
+      fedByMeltStocks: $ObjectMetadata.Link<MeltStock, false>;
       producedParts: $ObjectMetadata.Link<CastPart, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'dieId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AlloyGrade'
+       *   display name: 'CanonicalTargetId'
        */
-      alloyGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ClampForceTon'
        */
-      clampForceTon: $PropertyDef<'double', 'nullable', 'single'>;
+      clampForceTon: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,33 +213,27 @@ export interface CastingDie extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DieDesignation'
+       *   display name: 'CurrentShotCount'
        */
-      dieDesignation: $PropertyDef<'string', 'nullable', 'single'>;
+      currentShotCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DieId'
+       *   display name: 'DieSerial'
        */
-      dieId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DieLengthMm'
-       */
-      dieLengthMm: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DieWidthMm'
-       */
-      dieWidthMm: $PropertyDef<'double', 'nullable', 'single'>;
+      dieSerial: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +249,33 @@ export interface CastingDie extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxPartMassKg'
+       *   display name: 'IsOperational'
        */
-      maxPartMassKg: $PropertyDef<'double', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastInspectionAt'
+       */
+      lastInspectionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaxShotCount'
+       */
+      maxShotCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +291,7 @@ export interface CastingDie extends $ObjectTypeDefinition {
     };
     rid: 'ri.CastingDie';
     status: 'ACTIVE';
-    titleProperty: 'dieId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +301,7 @@ export const CastingDie = {
   type: 'object',
   apiName: 'CastingDie',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'dieId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CastingDie',

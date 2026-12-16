@@ -11,22 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueDieAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationDate: {
-      displayName: 'AttestationDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    attestationId: {
-      displayName: 'AttestationId';
+    attestationDigest: {
+      displayName: 'AttestationDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    attestationResult: {
-      displayName: 'AttestationResult';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,17 +29,17 @@ export namespace issueDieAttestation {
       nullable: false;
       type: 'timestamp';
     };
-    dieId: {
-      displayName: 'DieId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,20 +53,26 @@ export namespace issueDieAttestation {
       nullable: false;
       type: 'string';
     };
-    inspectorId: {
-      displayName: 'InspectorId';
+    issuedAt: {
+      displayName: 'IssuedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    nextReviewDate: {
-      displayName: 'NextReviewDate';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
-    notes: {
-      displayName: 'Notes';
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +92,30 @@ export namespace issueDieAttestation {
   };
 
   /**
-   * Issue a formal attestation certifying the condition and qualification of a casting die.
+   * Issues a new attestation for a casting die after NDT inspection and shot-count validation.
    */
   export interface Params {
-    readonly attestationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly attestationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly attestationId: ActionParam.PrimitiveType<'string'>;
-
-    readonly attestationResult: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dieId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inspectorId: ActionParam.PrimitiveType<'string'>;
+    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly nextReviewDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly notes?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +125,7 @@ export namespace issueDieAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issue a formal attestation certifying the condition and qualification of a casting die.
+     * Issues a new attestation for a casting die after NDT inspection and shot-count validation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueDieAttestation.Params,
@@ -140,30 +140,30 @@ export namespace issueDieAttestation {
 }
 
 /**
- * Issue a formal attestation certifying the condition and qualification of a casting die.
+ * Issues a new attestation for a casting die after NDT inspection and shot-count validation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} attestationDate
- * @param {ActionParam.PrimitiveType<"string">} attestationId
- * @param {ActionParam.PrimitiveType<"string">} attestationResult
+ * @param {ActionParam.PrimitiveType<"string">} attestationDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [dieId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} inspectorId
- * @param {ActionParam.PrimitiveType<"timestamp">} [nextReviewDate]
- * @param {ActionParam.PrimitiveType<"string">} [notes]
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueDieAttestation extends ActionDefinition<issueDieAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueDieAttestation';
-    description: 'Issue a formal attestation certifying the condition and qualification of a casting die.';
+    description: 'Issues a new attestation for a casting die after NDT inspection and shot-count validation.';
     displayName: 'Issue Die Attestation';
     modifiedEntities: {
       DieAttestation: {

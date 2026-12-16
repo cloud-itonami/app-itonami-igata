@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/igata-hpdc-die-casting-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/igata-hpdc-megacasting-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-igata-v1';
 /**

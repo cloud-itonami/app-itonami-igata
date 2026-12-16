@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace disposeCartridge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cartridgeId: {
-      displayName: 'CartridgeId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    cartridgeType: {
-      displayName: 'CartridgeType';
+    cartridgeSerial: {
+      displayName: 'CartridgeSerial';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -29,17 +29,23 @@ export namespace disposeCartridge {
       nullable: false;
       type: 'timestamp';
     };
+    disposalTimestamp: {
+      displayName: 'DisposalTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    eolDate: {
-      displayName: 'EolDate';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,14 +53,20 @@ export namespace disposeCartridge {
       nullable: false;
       type: 'string';
     };
-    fillDate: {
-      displayName: 'FillDate';
+    fillMassKg: {
+      displayName: 'FillMassKg';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    handlingState: {
+      displayName: 'HandlingState';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,17 +77,23 @@ export namespace disposeCartridge {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    usageCount: {
-      displayName: 'UsageCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -86,30 +104,36 @@ export namespace disposeCartridge {
   };
 
   /**
-   * Record end-of-life disposal of a cartridge and increment usage tracking.
+   * Marks a magnesium cartridge as disposed at end-of-life and records the disposal timestamp.
    */
   export interface Params {
-    readonly cartridgeId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly cartridgeType: ActionParam.PrimitiveType<'string'>;
+    readonly cartridgeSerial: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly disposalTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly eolDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fillDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly fillMassKg: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly handlingState: ActionParam.PrimitiveType<'string'>;
+
     readonly isDisposed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly usageCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +141,7 @@ export namespace disposeCartridge {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record end-of-life disposal of a cartridge and increment usage tracking.
+     * Marks a magnesium cartridge as disposed at end-of-life and records the disposal timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: disposeCartridge.Params,
@@ -132,29 +156,32 @@ export namespace disposeCartridge {
 }
 
 /**
- * Record end-of-life disposal of a cartridge and increment usage tracking.
+ * Marks a magnesium cartridge as disposed at end-of-life and records the disposal timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cartridgeId
- * @param {ActionParam.PrimitiveType<"string">} cartridgeType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} cartridgeSerial
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [disposalTimestamp]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} eolDate
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} fillDate
+ * @param {ActionParam.PrimitiveType<"double">} fillMassKg
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} handlingState
  * @param {ActionParam.PrimitiveType<"boolean">} [isDisposed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"integer">} [usageCount]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface disposeCartridge extends ActionDefinition<disposeCartridge.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'disposeCartridge';
-    description: 'Record end-of-life disposal of a cartridge and increment usage tracking.';
+    description: 'Marks a magnesium cartridge as disposed at end-of-life and records the disposal timestamp.';
     displayName: 'Dispose Cartridge';
     modifiedEntities: {
       CartridgeRecord: {
